@@ -12,7 +12,7 @@ funniest line that still rings painfully true.
 The program (`main.ts`, Node 22, no dependencies) writes the horoscope to
 `/output/entry.txt`:
 
-> Next week your wallet meets a stranger called Gas Fee who eats your paycheck, then asks you to tip him.
+> Next week your wallet meets a stranger called Gas Fee, who eats your paycheck and bills you for dessert.
 
 ## Why this line
 
@@ -23,10 +23,10 @@ astrology and stock trading slang.
 
 The line opens with the classic horoscope trope of "meeting a stranger",
 then turns the week's most universal wallet pain — the gas fee — into that
-stranger: he eats the whole paycheck and still asks for a tip. No chart
+stranger: he eats the whole paycheck and then bills you for dessert. No chart
 slang, no "buy the dip", no lucky numbers: one small hope (getting paid)
-and one small loss (the fee eating it), named, not explained. 20 words,
-103 characters, one line.
+and one small loss (the fee eating it), named, not explained. 19 words,
+104 characters, one line.
 
 ## How it works
 
@@ -34,7 +34,8 @@ and one small loss (the fee eating it), named, not explained. 20 words,
 the punchline), then holds it to the competition gate before writing
 anything: UTF-8 text, 1 to 140 characters, a single line, at most 20 words,
 never only white space. If the line ever failed the gate the program exits
-non-zero and writes nothing.
+non-zero and writes nothing. After writing, it reads the file back and
+re-checks the bytes on disk, so the judged file is exactly the gated line.
 
 ```sh
 node main.ts            # writes /output/entry.txt

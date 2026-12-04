@@ -17,16 +17,16 @@
 // stock astrology and stock trading slang. This line opens with the
 // classic horoscope trope of "meeting a stranger", then turns the week's
 // most universal wallet pain — the gas fee — into that stranger: he eats
-// the whole paycheck and still asks for a tip. No chart slang, no
+// the whole paycheck and then bills you for dessert. No chart slang, no
 // "buy the dip", no lucky numbers: just one small hope (getting paid)
 // and one small loss (the fee eating it), named, not explained.
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 
 // The horoscope, in two beats: the meeting, then the sting.
-const SETUP = "Next week your wallet meets a stranger called Gas Fee";
-const PUNCHLINE = "who eats your paycheck, then asks you to tip him.";
+const SETUP = "Next week your wallet meets a stranger called Gas Fee,";
+const PUNCHLINE = "who eats your paycheck and bills you for dessert.";
 
 const LINE = `${SETUP} ${PUNCHLINE}`;
 
@@ -60,5 +60,19 @@ if (failure !== null) {
 const outPath = process.env.ENTRY_OUTPUT ?? "/output/entry.txt";
 mkdirSync(dirname(outPath), { recursive: true });
 writeFileSync(outPath, LINE + "\n", "utf8");
+
+// Read the file back and re-check it: the entry that is judged is the
+// file on disk, so confirm the bytes on disk are exactly the gated line
+// and nothing else (no stray newline, no partial write).
+const written = readFileSync(outPath, "utf8");
+if (written !== LINE + "\n") {
+  console.error("verification failed: file on disk differs from the gated line");
+  process.exit(1);
+}
+const writtenFailure = gateCheck(written.trimEnd());
+if (writtenFailure !== null) {
+  console.error(`verification failed: ${writtenFailure}`);
+  process.exit(1);
+}
 console.log(`wrote ${LINE.length} chars, ${wordCount(LINE)} words to ${outPath}`);
 console.log(LINE);
